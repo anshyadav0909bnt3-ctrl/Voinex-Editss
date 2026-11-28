@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<title>VØINEX EDITS | Video Editing</title>
+<style>
+:root{--bg:#080b12;--panel:#101725;--line:#223149;--blue:#39a8ff;--cyan:#79d4ff;--muted:#9aabc0;--white:#f5f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#102844 0,transparent 34%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;border-bottom:1px solid #1b2b40;position:sticky;top:0;background:#080b12eF;backdrop-filter:blur(12px);z-index:5}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:20px}.logo span{color:var(--blue)}nav{display:flex;gap:20px}a{color:var(--muted);text-decoration:none;font-size:14px}a:hover{color:var(--cyan)}
+main{max-width:1100px;margin:auto;padding:55px 6%}.hero{padding:45px 0 60px;max-width:720px}.tag{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:bold}.hero h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin:16px 0}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);line-height:1.7;max-width:560px}.btn{display:inline-block;background:linear-gradient(100deg,#1689ed,#55c4ff);color:#04101d;border:0;padding:14px 20px;border-radius:9px;font-weight:800;cursor:pointer;margin-top:12px}.btn.secondary{background:#152338;color:var(--white);border:1px solid var(--line)}
+section{margin:32px 0 58px}.section-title{font-size:25px;margin-bottom:8px}.sub{color:var(--muted);font-size:14px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}.card,.formbox{background:linear-gradient(145deg,#121d2d,#0d1420);border:1px solid var(--line);border-radius:14px;padding:20px}.card b{display:block;margin:9px 0}.card p{color:var(--muted);font-size:13px;line-height:1.5}.symbol{font-size:25px;color:var(--cyan)}
+form{display:grid;gap:13px;margin-top:18px}label{font-size:13px;color:#c9d8e9}input,select,textarea{width:100%;margin-top:7px;padding:13px;background:#080f1a;border:1px solid #2a3d56;border-radius:8px;color:white;font:inherit}textarea{min-height:100px;resize:vertical}input[type=file]{padding:10px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{border:1px solid #34516f;background:#0c1b2b;padding:13px;border-radius:9px;color:#b9dfff;font-size:13px;line-height:1.5}.admin{display:none}.admin.show{display:block}.request{padding:14px;border:1px solid var(--line);border-radius:10px;margin-top:10px;background:#0b1320}.request small{color:var(--muted)}footer{border-top:1px solid #1b2b40;padding:25px 7%;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:600px){header{padding:15px 5%}nav{gap:12px}nav a{font-size:12px}main{padding:30px 5%}.hero{padding:30px 0 45px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">VØINEX <span>EDITS</span></div><nav><a href="#services">Services</a><a href="#request">Request edit</a><a href="#admin">Admin</a></nav></header>
+<main>
+<div class="hero"><div class="tag">VIDEO EDITING • CREATIVE STUDIO</div><h1>YOUR CLIPS.<br><span>OUR STYLE.</span></h1><p>Send your video, tell us the vibe you want, and submit an editing request. Every request is reviewed before work begins.</p><a class="btn" href="#request">REQUEST AN EDIT</a></div>
+<section id="services"><div class="section-title">What we edit</div><div class="sub">Choose the style that fits your video.</div><div class="cards">
+<div class="card"><div class="symbol">✦</div><b>Gaming edits</b><p>Montages, highlights, sync edits and gaming shorts.</p></div>
+<div class="card"><div class="symbol">▶</div><b YouTube & Shorts</b><p>Short-form videos, cuts, captions and pacing.</p></div>
+<div class="card"><div class="symbol">◈</div><b>Cinematic edits</b><p>Movie-style mood, transitions and visual storytelling.</p></div>
+<div class="card"><div class="symbol">♪</div><b>Custom edit</b><p>Describe your idea and the style you have in mind.</p></div>
+</div></section>
+<section id="request"><div class="section-title">Send an editing request</div><div class="sub">Fill in the details. You will be contacted about approval and pricing.</div>
+<div class="formbox"><div class="notice">Pricing is decided by the editor. Some requests may be accepted for free; others may have a fee. Submitting a request does not guarantee acceptance.</div>
+<form id="requestForm">
+<div class="formgrid"><label>Your name<input name="name" required maxlength="60" placeholder="Name"></label><label>Contact (email or Instagram)<input name="contact" required maxlength="100" placeholder="How can I reach you?"></label></div>
+<label>Editing style<select name="style" required><option value="">Choose a style</option><option>Gaming edit</option><option>YouTube / Shorts</option><option>Cinematic edit</option><option>Custom edit</option></select></label>
+<label>Editing instructions<textarea name="instructions" required maxlength="1000" placeholder="Tell me the song, duration, effects, references, etc."></textarea></label>
+<label>Video file<input type="file" name="video" accept="video/*" required><div class="hint">Demo version: the selected file stays on this device and is not uploaded to a server. Cloud uploads will be connected in the next setup step.</div></label>
+<button class="btn" type="submit">SUBMIT REQUEST</button><div id="formMessage" class="hint" aria-live="polite"></div>
+</form></div></section>
+<section id="admin"><div class="section-title">Admin access</div><div class="sub">Local demo panel. This is not secure production authentication.</div><div class="formbox">
+<div id="adminLogin"><label>Demo admin passcode<input id="passcode" type="password" placeholder="Enter demo passcode"></label><button class="btn secondary" id="loginBtn" type="button">OPEN ADMIN PANEL</button><p class="hint">Demo passcode: <b>VOINEX2026</b>. Change this before sharing the site; real admin login will be configured with a backend.</p></div>
+<div class="admin" id="adminPanel"><div class="notice">Requests stored only in this browser on this device.</div><div id="requestList"></div><button class="btn secondary" id="clearBtn" type="button">CLEAR LOCAL DEMO REQUESTS</button></div>
+</div></section>
+</main>
+<footer>© 2026 VØINEX EDITS · Made for creators</footer>
+<script>
+const KEY='voinex_demo_requests';
+const form=document.getElementById('requestForm');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const data=new FormData(form), file=form.elements.video.files[0];
+ const item={id:Date.now(),name:data.get('name'),contact:data.get('contact'),style:data.get('style'),instructions:data.get('instructions'),fileName:file?.name||'',fileSize:file?.size||0,status:'Pending review',price:'Not set'};
+ const items=JSON.parse(localStorage.getItem(KEY)||'[]');items.unshift(item);localStorage.setItem(KEY,JSON.stringify(items));
+ document.getElementById('formMessage').textContent='Demo request saved on this device. The video itself has NOT been uploaded. Connect cloud storage before accepting real customer submissions.';
+ form.reset();
+});
+function render(){
+ const items=JSON.parse(localStorage.getItem(KEY)||'[]'), list=document.getElementById('requestList');
+ list.innerHTML=items.length?'':'<p class="hint">No demo requests yet.</p>';
+ items.forEach(x=>{const d=document.createElement('div');d.className='request';const title=document.createElement('b');title.textContent=x.name+' — '+x.style;const info=document.createElement('p');info.textContent=x.instructions;const meta=document.createElement('small');meta.textContent=x.contact+' · '+x.fileName+' · '+x.status+' · Price: '+x.price;d.append(title,info,meta);list.append(d)});
+}
+document.getElementById('loginBtn').onclick=()=>{if(document.getElementById('passcode').value==='VOINEX2026'){document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').classList.add('show');render()}else alert('Incorrect demo passcode')};
+document.getElementById('clearBtn').onclick=()=>{if(confirm('Delete all local demo requests?')){localStorage.removeItem(KEY);render()}};
+</script>
+</body></html>
